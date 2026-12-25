@@ -1,3 +1,7 @@
 spring:
   application:
     name: desh-sec
+  security:
+    user:
+      name: admin
+      password: admin123

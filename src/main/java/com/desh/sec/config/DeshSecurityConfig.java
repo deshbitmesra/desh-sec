@@ -19,12 +19,20 @@ import org.springframework.security.web.SecurityFilterChain;
 public class DeshSecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+        http.authorizeHttpRequests(auth ->
+                        auth.requestMatchers("/h2-console", "/h2-console/**","/h2-console/login.do/**").permitAll()
+                        .anyRequest().authenticated())
+                .csrf(csrf -> csrf
+                        .ignoringRequestMatchers("/h2-console/**")
+                )
+                .headers(headers -> headers
+                        .frameOptions(frame -> frame.sameOrigin())
+                )
                 .httpBasic(Customizer.withDefaults());
         return http.build();
     }
 
-    @Bean
+    //@Bean
     UserDetailsService userDetailsService(){
         return new CustomUserDetailsService();
     }

@@ -13,4 +13,9 @@ public class SecController {
     public HealthStatus health() {
         return new HealthStatus("UP");
     }
+
+    @GetMapping("/home")
+    public String home() {
+        return "home";
+    }
 }
